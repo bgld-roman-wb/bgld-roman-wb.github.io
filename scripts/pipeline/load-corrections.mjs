@@ -69,15 +69,33 @@ export async function loadCorrections(path = CORRECTIONS_PATH) {
 		// Applies any per-cell overrides to the parsed GLOSSARY rows in place, counting uses.
 		// A miss (override targets a row/field that no longer exists in the snapshot) is left for
 		// the caller to warn about, since it means the correction has gone stale.
+		//
+		// Row numbers shift between snapshots, so an override may carry guards: `expect` (the
+		// faulty value the cell must still hold) and `lemmaInt` (the row's ROMAN INT as it stands
+		// in the source). If the row at `row` fails the guards, the override is relocated to the
+		// single row that passes them; if none (or several) do, it is skipped as stale rather than
+		// patching the wrong word. Targets are resolved before any override is applied, so guards
+		// always compare against the source values.
 		applyCellOverrides(rows) {
 			const byRow = new Map(rows.map((r) => [r.rowNumber, r]));
-			for (const override of cellOverrides) {
-				const row = byRow.get(override.row);
-				if (row && override.field in row) {
-					row[override.field] = override.value;
-					override.uses++;
-				}
-			}
+			const passes = (row, o) =>
+				o.field in row &&
+				(o.expect === undefined || row[o.field] === o.expect) &&
+				(o.lemmaInt === undefined || row.lemmaInt === o.lemmaInt);
+			const targets = cellOverrides.map((o) => {
+				const atRow = byRow.get(o.row);
+				if (atRow && passes(atRow, o)) return atRow;
+				if (o.expect === undefined && o.lemmaInt === undefined) return null;
+				const matches = rows.filter((r) => passes(r, o));
+				return matches.length === 1 ? matches[0] : null;
+			});
+			cellOverrides.forEach((override, i) => {
+				const row = targets[i];
+				if (!row) return;
+				row[override.field] = override.value;
+				override.appliedRow = row.rowNumber;
+				override.uses++;
+			});
 		},
 
 		// For the build report.
@@ -86,7 +104,7 @@ export async function loadCorrections(path = CORRECTIONS_PATH) {
 				gramAdditions: [...gramAdditions.values()].map((g) => ({ code: g.code, uses: g.uses })),
 				gramAliases: [...gramAliases.entries()].map(([from, a]) => ({ from, to: a.to, uses: a.uses })),
 				paradigmKeyAliases: [...paradigmKeyAliases.entries()].map(([from, a]) => ({ from, to: a.to, uses: a.uses })),
-				cellOverrides: cellOverrides.map((o) => ({ row: o.row, field: o.field, value: o.value, uses: o.uses })),
+				cellOverrides: cellOverrides.map((o) => ({ row: o.row, appliedRow: o.appliedRow ?? null, field: o.field, value: o.value, uses: o.uses })),
 			};
 		},
 	};

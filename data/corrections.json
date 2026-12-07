@@ -61,10 +61,188 @@
   ],
   "glossaryCellOverrides": [
     {
-      "row": 1538,
-      "field": "wordClass1",
-      "value": "N",
-      "rationale": "The Word class 1 cell for the entry 'briater-i/-kíja' (Brüter/in / 'breeder') contains 'N+V1536N1536:U1536', a leaked spreadsheet formula/cell-range fragment rather than a grammatical code. The entry is a noun (M/F flexion, NMF-02 nominal paradigm, noun glosses), so the intended word class is 'N'. Overriding the single cell keeps the real word in the dictionary instead of dropping it."
+      "row": 7,
+      "lemmaInt": "ačá-vav",
+      "field": "lemmaDeu",
+      "expect": "atscháv-av",
+      "value": "atschá-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('ačá-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling)."
+    },
+    {
+      "row": 192,
+      "lemmaInt": "aná-vav",
+      "field": "lemmaDeu",
+      "expect": "anáv-av",
+      "value": "aná-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('aná-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling)."
+    },
+    {
+      "row": 1444,
+      "lemmaInt": "bolá-vav",
+      "field": "lemmaDeu",
+      "expect": "bóláv-av",
+      "value": "bolá-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('bolá-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling). The DEU cell also kept an accent on 'ó' from the old lemma 'ból-av'; INT 'bolá-vav' has none, and the two columns otherwise only ever differ in č/š/ž spelling, so the accent is dropped to match INT."
+    },
+    {
+      "row": 2491,
+      "lemmaInt": "diká-vav",
+      "field": "lemmaDeu",
+      "expect": "dikáv-av",
+      "value": "diká-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('diká-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling)."
+    },
+    {
+      "row": 4366,
+      "lemmaInt": "hahá-vav",
+      "field": "lemmaDeu",
+      "expect": "haháv-av",
+      "value": "hahá-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('hahá-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling)."
+    },
+    {
+      "row": 5383,
+      "lemmaInt": "kerá-vav",
+      "field": "lemmaDeu",
+      "expect": "keráv-av",
+      "value": "kerá-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('kerá-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling)."
+    },
+    {
+      "row": 5546,
+      "lemmaInt": "khelá-vav",
+      "field": "lemmaDeu",
+      "expect": "kheláv-av",
+      "value": "khelá-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('khelá-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling)."
+    },
+    {
+      "row": 6459,
+      "lemmaInt": "ledžá-vav",
+      "field": "lemmaDeu",
+      "expect": "ledscháv-av",
+      "value": "ledschá-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('ledžá-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling)."
+    },
+    {
+      "row": 7630,
+      "lemmaInt": "našá-vav",
+      "field": "lemmaDeu",
+      "expect": "nascháv-av",
+      "value": "naschá-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('našá-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling)."
+    },
+    {
+      "row": 8358,
+      "lemmaInt": "parikerá-vav",
+      "field": "lemmaDeu",
+      "expect": "parikeráv-av",
+      "value": "parikerá-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('parikerá-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling)."
+    },
+    {
+      "row": 8576,
+      "lemmaInt": "perá-vav",
+      "field": "lemmaDeu",
+      "expect": "peráv-av",
+      "value": "perá-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('perá-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling)."
+    },
+    {
+      "row": 8718,
+      "lemmaInt": "phená-vav",
+      "field": "lemmaDeu",
+      "expect": "phenáv-av",
+      "value": "phená-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('phená-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling)."
+    },
+    {
+      "row": 8795,
+      "lemmaInt": "phuká-vav",
+      "field": "lemmaDeu",
+      "expect": "phukáv-av",
+      "value": "phuká-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('phuká-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling)."
+    },
+    {
+      "row": 8849,
+      "lemmaInt": "pijá-vav",
+      "field": "lemmaDeu",
+      "expect": "pijáv-av",
+      "value": "pijá-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('pijá-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling)."
+    },
+    {
+      "row": 9756,
+      "lemmaInt": "rodá-vav",
+      "field": "lemmaDeu",
+      "expect": "rodáv-av",
+      "value": "rodá-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('rodá-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling)."
+    },
+    {
+      "row": 10280,
+      "lemmaInt": "siká-vav",
+      "field": "lemmaDeu",
+      "expect": "sikáv-av",
+      "value": "siká-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('siká-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling)."
+    },
+    {
+      "row": 10935,
+      "lemmaInt": "šuná-vav",
+      "field": "lemmaDeu",
+      "expect": "schunáv-av",
+      "value": "schuná-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('šuná-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling)."
+    },
+    {
+      "row": 12030,
+      "lemmaInt": "ušará-vav",
+      "field": "lemmaDeu",
+      "expect": "uscharáv-av",
+      "value": "uschará-vav",
+      "rationale": "In the 2026-12-05 snapshot the V-02 class changed its PRS 1SG ending from -jav to -vav, and the ROMAN INT lemma was updated accordingly ('ušará-vav'), but in ROMAN DEU the hyphen that marks where V-02 endings attach sits one letter too far right ('…v-av' instead of '…-vav'). Endings attach to the DEU stem, so every German-orthography form came out wrong (e.g. 'atschávjs', 'atschávtschom' instead of 'atschájs', 'atschátschom'). Moving the hyphen restores the DEU stem used in the previous snapshot and matches the INT column letter for letter (apart from the regular č/š/ž → tsch/sch/sch spelling)."
+    },
+    {
+      "row": 873,
+      "lemmaInt": "aváv-vav",
+      "field": "lemmaInt",
+      "expect": "aváv-vav",
+      "value": "avá-vav",
+      "rationale": "'kommen lassen' (V-02). ROMAN INT 'aváv-vav' doubles the v (stem 'aváv' + V-02 ending '-vav' gives 'avávvav', 'avávjs', …). Every other V-02 causative has the shape '<stem>á-vav' (ačá-vav, aná-vav, diká-vav, …) and the previous snapshot had 'avá-jav', so the intended lemma is 'avá-vav'."
+    },
+    {
+      "row": 873,
+      "lemmaInt": "aváv-vav",
+      "field": "lemmaDeu",
+      "expect": "aváv-av",
+      "value": "avá-vav",
+      "rationale": "Same row as the INT fix above: ROMAN DEU 'aváv-av' has the hyphen one letter too far right, so all DEU forms were built on stem 'aváv' ('avávjs', …). Corrected to 'avá-vav' to match INT and the other V-02 verbs."
+    },
+    {
+      "row": 6326,
+      "lemmaInt": "lá-vav",
+      "field": "lemmaDeu",
+      "expect": "lá-jav",
+      "value": "lá-vav",
+      "rationale": "'kämmen' (V-02). ROMAN INT was updated to 'lá-vav' for the new V-02 PRS 1SG ending -vav, but ROMAN DEU still holds the old lemma 'lá-jav', so the DEU headword ('lájav') disagreed with its own paradigm's 1SG ('lávav'). Corrected to match INT."
+    },
+    {
+      "row": 12011,
+      "lemmaInt": "určá-vav",
+      "field": "lemmaDeu",
+      "expect": "urtschá-jav",
+      "value": "urtschá-vav",
+      "rationale": "'ankleiden' (V-02). ROMAN INT was updated to 'určá-vav' for the new V-02 PRS 1SG ending -vav, but ROMAN DEU still holds the old 'urtschá-jav', so the DEU headword disagreed with its own paradigm's 1SG. Corrected to match INT."
+    },
+    {
+      "row": 2337,
+      "lemmaInt": "dára-v",
+      "field": "paradigm",
+      "expect": "V-IRR",
+      "value": "V-IRR-03",
+      "rationale": "'Angst haben'. The Paradigm cell holds the bare key 'V-IRR', which matches no V-CONJG column, so the entry lost its conjugation table. In this snapshot V-CONJG gained a new column V-IRR-03 whose 1SG is 'dárav' (all later IRR keys shifted up by one), and no other GLOSSARY row uses V-IRR-03 — so the intended key is V-IRR-03."
     }
   ]
 }

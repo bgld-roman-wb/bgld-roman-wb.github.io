@@ -46,8 +46,13 @@ spike (a snapshot regression). All remaining issues are listed in the generated
   and the codification project this dictionary grows out of. Useful context,
   not itself dictionary data.
 
-## Workbook structure (as of the 2026-11-19 snapshot, now `data/current/dictionary.xlsx`; previous: `data/archive/2026-06-17/`, live as git tag `production-v1`)
-18 sheets. The important ones:
+## Workbook structure (as of the 2026-12-05 snapshot, now `data/current/dictionary.xlsx`, git tag `production-v3`; previous: `data/archive/2026-11-19/`, git tag `production-v2`; before that `data/archive/2026-06-17/`, git tag `production-v1`)
+Each data update gets an annotated `production-vN` git tag on the commit that
+went live, so the site can be rolled back to any earlier snapshot.
+
+19 sheets (the 2026-12-05 snapshot added `NEW`, the professor's staging list of
+recently added entries — they also appear in GLOSSARY, so the pipeline ignores
+it). The important ones:
 
 - **GLOSSARY** — the main entry table, ~9,900 rows. Columns (A–AP):
   - `Roman INT`/`Roman DEU` (A/B) — the lemma in international vs. German
@@ -75,7 +80,11 @@ spike (a snapshot regression). All remaining issues are listed in the generated
 - **ADJ-DECL / F-DECL / M-DECL / MF-DECL** — declension paradigm tables for
   adjectives and the three noun genders/classes.
 - **V-CONJG / V-EXIST** — verb conjugation paradigms; `V-EXIST` specifically
-  for the verb "to be".
+  for the verb "to be". Since 2026-12-05, V-02 lemmas carry the uncontracted
+  1SG (`ačá-vav`) while the other forms are contracted (`ačájs`, `ačál`), and
+  a sibling class `V-02a` (`čí-jav` etc.) keeps `-jav`. Inserting columns
+  renumbers later keys (e.g. V-IRR-03 → V-IRR-04), so compare paradigm keys by
+  content, not by name, across snapshots.
 - **abbrs-gram / abbrs-lang / abbrs-lex** — abbreviation lookup tables for
   grammar labels, language/ISO-639 codes, and lexicographic labels.
 - **structure, lists, noun, verb, pre-european, swadesh, lexiko-stat,
