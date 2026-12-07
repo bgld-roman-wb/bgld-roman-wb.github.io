@@ -41,7 +41,9 @@ function inferLanguageBlockColumns(row2, firstDataCol) {
 	return { intCol: null, deuCol: null };
 }
 
-function readKeyedGrid(sheet, labelCols, dataStartRow, validator, sheetName) {
+// `renameDeuKey` lets a corrections-overlay rename a mislabelled DEU-block heading (row 2) to the
+// key its INT twin carries, so both halves of the paradigm line up under one key.
+function readKeyedGrid(sheet, labelCols, dataStartRow, validator, sheetName, renameDeuKey = (key) => key) {
 	const row1 = sheet.getRow(1);
 	const row2 = sheet.getRow(2);
 	let { intCol, deuCol } = findLanguageBlockColumns(row1);
@@ -60,8 +62,9 @@ function readKeyedGrid(sheet, labelCols, dataStartRow, validator, sheetName) {
 		if (key) keyColumns.set(key, { ...keyColumns.get(key), intCol: col });
 	}
 	for (let col = deuCol; col < deuCol + GRID_ROW_SCAN_LIMIT; col++) {
-		const key = cellText(row2, col);
-		if (!key) continue;
+		const rawKey = cellText(row2, col);
+		if (!rawKey) continue;
+		const key = renameDeuKey(rawKey);
 		if (!keyColumns.has(key)) {
 			validator.warn('paradigm-key-deu-only', `${sheetName}: paradigm key "${key}" found in DEU block but not INT block`);
 		}
@@ -232,11 +235,12 @@ function buildKeyToSheetIndex(grids, validator) {
 	return keyToSheet;
 }
 
-export function buildParadigmIndex(workbook, validator) {
+export function buildParadigmIndex(workbook, validator, corrections = null) {
+	const rename = (sheetName) => (key) => corrections?.deuHeadingFor(sheetName, key) ?? key;
 	const keyedGrids = {
-		[SHEETS.M_DECL]: readKeyedGrid(getSheet(workbook, SHEETS.M_DECL), ['A', 'B', 'C'], 3, validator, SHEETS.M_DECL),
-		[SHEETS.F_DECL]: readKeyedGrid(getSheet(workbook, SHEETS.F_DECL), ['A', 'B', 'C'], 3, validator, SHEETS.F_DECL),
-		[SHEETS.V_CONJG]: readKeyedGrid(getSheet(workbook, SHEETS.V_CONJG), ['A', 'B'], 3, validator, SHEETS.V_CONJG),
+		[SHEETS.M_DECL]: readKeyedGrid(getSheet(workbook, SHEETS.M_DECL), ['A', 'B', 'C'], 3, validator, SHEETS.M_DECL, rename(SHEETS.M_DECL)),
+		[SHEETS.F_DECL]: readKeyedGrid(getSheet(workbook, SHEETS.F_DECL), ['A', 'B', 'C'], 3, validator, SHEETS.F_DECL, rename(SHEETS.F_DECL)),
+		[SHEETS.V_CONJG]: readKeyedGrid(getSheet(workbook, SHEETS.V_CONJG), ['A', 'B'], 3, validator, SHEETS.V_CONJG, rename(SHEETS.V_CONJG)),
 		[SHEETS.MF_DECL]: readMfDeclGrid(workbook, validator),
 	};
 	return {

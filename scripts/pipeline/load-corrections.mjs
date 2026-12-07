@@ -30,6 +30,11 @@ export async function loadCorrections(path = CORRECTIONS_PATH) {
 		paradigmKeyAliases.set(alias.from, { to: alias.to, rationale: alias.rationale, uses: 0 });
 	}
 
+	// Renames of a mislabelled row-2 heading in the DEU half of a paradigm sheet (M-DECL, F-DECL,
+	// V-CONJG), so it matches the key on its INT twin. Keyed by sheet + the faulty heading text;
+	// once the professor fixes the heading the rename matches nothing and is reported as stale.
+	const deuHeadingRenames = (raw.paradigmDeuHeadingRenames ?? []).map((r) => ({ ...r, uses: 0 }));
+
 	// Overrides for individual corrupted GLOSSARY cells (row + field -> corrected value), for
 	// cases too specific to express as a code alias — e.g. a single cell holding a leaked
 	// spreadsheet formula fragment. Keyed by GLOSSARY row number.
@@ -64,6 +69,14 @@ export async function loadCorrections(path = CORRECTIONS_PATH) {
 			if (!alias) return key;
 			alias.uses++;
 			return alias.to;
+		},
+
+		// The corrected key for a DEU-block heading, or null if no rename applies. Counts uses.
+		deuHeadingFor(sheetName, key) {
+			const r = deuHeadingRenames.find((x) => x.sheet === sheetName && x.from === key);
+			if (!r) return null;
+			r.uses++;
+			return r.to;
 		},
 
 		// Applies any per-cell overrides to the parsed GLOSSARY rows in place, counting uses.
@@ -104,6 +117,7 @@ export async function loadCorrections(path = CORRECTIONS_PATH) {
 				gramAdditions: [...gramAdditions.values()].map((g) => ({ code: g.code, uses: g.uses })),
 				gramAliases: [...gramAliases.entries()].map(([from, a]) => ({ from, to: a.to, uses: a.uses })),
 				paradigmKeyAliases: [...paradigmKeyAliases.entries()].map(([from, a]) => ({ from, to: a.to, uses: a.uses })),
+				paradigmDeuHeadingRenames: deuHeadingRenames.map((r) => ({ sheet: r.sheet, from: r.from, to: r.to, uses: r.uses })),
 				cellOverrides: cellOverrides.map((o) => ({ row: o.row, appliedRow: o.appliedRow ?? null, field: o.field, value: o.value, uses: o.uses })),
 			};
 		},

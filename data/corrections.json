@@ -24,11 +24,6 @@
   ],
   "paradigmKeyAliases": [
     {
-      "from": "NME-i",
-      "to": "NM-E-i",
-      "rationale": "~175 GLOSSARY rows reference paradigm key 'NME-i', but the M-DECL header cell spells it 'NM-E-i'. Every sibling masculine key uses the un-hyphenated 'NME-' prefix (NME-o-1, NME-A, NME-u, NME-∅-1, ...), so the single M-DECL header cell is the outlier typo and 'NME-i' is the intended key. Aliasing lets those 175 entries render their declension correctly."
-    },
-    {
       "from": "NME-IRR-01",
       "to": "NM-IRR-01",
       "rationale": "GLOSSARY row 2397 (Dél) references 'NME-IRR-01', but M-DECL's irregular masculine keys use the 'NM-IRR-' prefix. Verified: NM-IRR-01 in M-DECL is the Dél/Devle(s) paradigm."
@@ -57,6 +52,14 @@
       "from": "NFPE-∅-01",
       "to": "NFPE-∅-1",
       "rationale": "GLOSSARY row 6869 (másek) references 'NFPE-∅-01', but F-DECL spells the key 'NFPE-∅-1' (single digit). Zero-padding typo."
+    }
+  ],
+  "paradigmDeuHeadingRenames": [
+    {
+      "sheet": "M-DECL",
+      "from": "NM-E-i",
+      "to": "NME-i",
+      "rationale": "M-DECL's heading for the masculine -i declension reads 'NME-i' in the INT half (cell M2) but 'NM-E-i' in the DEU half (cell AE2). The two columns are the same paradigm in two spellings: all 14 rows of column AE equal column M, the only difference being the regular spelling '-ča' vs '-tscha'. Every other heading in the sheet is identical in both halves, and 176 GLOSSARY rows reference 'NME-i' (none reference 'NM-E-i'). Up to the 2026-06-17 snapshot both halves read 'NM-E-i' and an alias NME-i → NM-E-i bridged the gap; from 2026-11-19 the professor corrected the INT heading only, so the alias sent those 176 nouns to a DEU-only key and their INT forms went blank. Renaming the DEU heading to 'NME-i' lines both halves up under the key GLOSSARY uses; the alias is removed."
     }
   ],
   "glossaryCellOverrides": [

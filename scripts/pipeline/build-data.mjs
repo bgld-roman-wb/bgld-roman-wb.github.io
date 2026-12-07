@@ -77,7 +77,12 @@ async function main() {
 		}
 	}
 	const abbreviations = resolveAbbreviations(workbook, validator);
-	const paradigmIndex = buildParadigmIndex(workbook, validator);
+	const paradigmIndex = buildParadigmIndex(workbook, validator, corrections);
+	for (const r of corrections.summary().paradigmDeuHeadingRenames) {
+		if (r.uses === 0) {
+			validator.warn('stale-paradigm-heading-rename', `corrections.json renames ${r.sheet} DEU heading "${r.from}" → "${r.to}", but no such heading exists — remove it if the source is fixed`);
+		}
+	}
 	const assignSlug = createSlugAssigner();
 
 	const entries = rows.map((row) => {

@@ -35,6 +35,11 @@ now and track them transparently.
 - **Paradigm key aliases** — an inflection-paradigm key referenced in
   `GLOSSARY` that is a typo of a key defined in a `*-DECL` / `V-CONJG` sheet
   (e.g. `NME-i` → `NM-E-i`, affecting ~175 entries).
+- **Paradigm DEU heading renames** — a row-2 heading in the DEU half of a
+  paradigm sheet that differs from its INT twin, so the two halves of one
+  paradigm no longer share a key (e.g. M-DECL `NM-E-i` in the DEU half vs
+  `NME-i` in the INT half). Renamed by sheet + faulty heading text; reported as
+  stale once the professor fixes the heading.
 - **Cell overrides** — a single wrong `GLOSSARY` cell, too specific to
   express as a code alias, corrected by row + field (e.g. a DEU lemma whose
   hyphen sits one letter off, so every German-orthography form of its
@@ -77,6 +82,12 @@ cell overrides:
   `-jav` lemma (`lá-jav`, `urtschá-jav`) while INT had moved to `-vav`.
 - **Row 2337** (`dára-v`, `Angst haben`): Paradigm `V-IRR` → `V-IRR-03`, the new
   V-CONJG column whose forms are `dárav …`.
+
+- **M-DECL cell AE2** (DEU half): heading `NM-E-i` → `NME-i`, matching the INT
+  heading in M2 and the 176 GLOSSARY rows that use it. Until 2026-06-17 both
+  halves read `NM-E-i` and an alias `NME-i` → `NM-E-i` bridged the gap; when
+  the professor fixed only the INT heading (2026-11-19 snapshot), that alias
+  left those 176 nouns with blank international forms. The alias is removed.
 
 The earlier row-1538 Word class override (`briater-i/-kíja`) was removed: the
 professor fixed the cell at the source (it now reads `N`).
